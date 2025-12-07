@@ -1,0 +1,14 @@
+<% content_for :title, "New participant" %>
+
+<div class="max-w-2xl">
+  <div class="mb-4">
+    <%= link_to "← Back to Participants", exchange_participants_path(@exchange), class: "text-blue-600 hover:text-blue-800 font-medium" %>
+  </div>
+
+  <div class="bg-white shadow-sm rounded-lg p-6">
+    <h1 class="font-bold text-3xl mb-2">👤 Add Participant</h1>
+    <p class="text-gray-600 mb-6">Exchange: <span class="font-medium"><%= @exchange.name %></span></p>
+
+    <%= render "form", participant: @participant, exchange: @exchange %>
+  </div>
+</div>

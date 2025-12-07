@@ -1,0 +1,17 @@
+<% content_for :title, "Editing exchange" %>
+
+<div class="max-w-2xl">
+  <div class="mb-4">
+    <%= link_to "← Back to Exchange", @exchange, class: "text-blue-600 hover:text-blue-800 font-medium" %>
+  </div>
+
+  <div class="bg-white shadow-sm rounded-lg p-6">
+    <h1 class="font-bold text-3xl mb-6">✏️ Edit Exchange</h1>
+
+    <%= render "form", exchange: @exchange %>
+
+    <div class="mt-6 pt-6 border-t border-gray-200">
+      <%= link_to "View Exchange", @exchange, class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    </div>
+  </div>
+</div>

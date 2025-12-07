@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rails new:*)",
+      "Bash(gem install:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

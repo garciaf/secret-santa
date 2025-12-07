@@ -1,0 +1,51 @@
+<% content_for :title, "Showing participant" %>
+
+<div class="max-w-2xl">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="mb-4">
+    <%= link_to "← Back to Participants", exchange_participants_path(@exchange), class: "text-blue-600 hover:text-blue-800 font-medium" %>
+  </div>
+
+  <div class="bg-white shadow-sm rounded-lg p-6">
+    <h1 class="font-bold text-3xl mb-2">👤 <%= @participant.name %></h1>
+    <p class="text-gray-600 mb-6">Exchange: <span class="font-medium"><%= @exchange.name %></span></p>
+
+    <dl class="space-y-4 border-t border-gray-200 pt-6">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Name</dt>
+        <dd class="mt-1 text-lg text-gray-900"><%= @participant.name %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">WhatsApp Number</dt>
+        <dd class="mt-1 text-lg text-gray-900">
+          <% if @participant.whatsapp_number.present? %>
+            <%= @participant.whatsapp_number %>
+          <% else %>
+            <span class="text-gray-400">Not provided</span>
+          <% end %>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Gift Preferences</dt>
+        <dd class="mt-1 text-lg text-gray-900">
+          <% if @participant.gift_preferences.present? %>
+            <%= @participant.gift_preferences %>
+          <% else %>
+            <span class="text-gray-400">No preferences specified</span>
+          <% end %>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="mt-6 pt-6 border-t border-gray-200 flex gap-2">
+      <%= link_to "Edit Participant", edit_exchange_participant_path(@exchange, @participant), class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 font-medium" %>
+      <%= link_to "All Participants", exchange_participants_path(@exchange), class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 font-medium" %>
+      <%= button_to "Delete Participant", [@exchange, @participant], method: :delete, form_class: "inline-block", class: "rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  </div>
+</div>

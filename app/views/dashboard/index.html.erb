@@ -1,0 +1,91 @@
+<div class="w-full">
+  <div class="flex justify-between items-center mb-8">
+    <div>
+      <h1 class="font-bold text-4xl">🎄 Secret Santa Dashboard</h1>
+      <p class="text-gray-600 mt-2">Manage all your gift exchanges in one place</p>
+    </div>
+    <%= link_to "View All Exchanges", exchanges_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+  </div>
+
+  <% if @exchanges.any? %>
+    <% @exchanges.each do |exchange| %>
+      <div class="bg-white shadow-sm rounded-lg p-6 mb-6">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h2 class="font-bold text-2xl"><%= exchange.name %></h2>
+            <p class="text-gray-600 mt-1">Budget: $<%= exchange.budget_min %> - $<%= exchange.budget_max %></p>
+            <p class="text-gray-600">Participants: <%= exchange.participants.count %></p>
+          </div>
+          <%= link_to "View Details", exchange_path(exchange), class: "rounded-md px-3 py-2 bg-gray-100 hover:bg-gray-50 font-medium" %>
+        </div>
+
+        <% if exchange.pairings.any? %>
+          <h3 class="font-semibold text-lg mb-3">Pairings</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Giver</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Phone</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">→</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Receiver</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Gift Preferences</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <% exchange.pairings.each do |pairing| %>
+                  <tr>
+                    <td class="px-4 py-3 whitespace-nowrap font-medium"><%= pairing.giver.name %></td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600">
+                      <% if pairing.giver.whatsapp_number.present? %>
+                        <%= pairing.giver.whatsapp_number %>
+                      <% else %>
+                        <span class="text-gray-400">No number</span>
+                      <% end %>
+                    </td>
+                    <td class="px-4 py-3 text-center">→</td>
+                    <td class="px-4 py-3 whitespace-nowrap font-medium"><%= pairing.receiver.name %></td>
+                    <td class="px-4 py-3 text-sm">
+                      <% if pairing.receiver.gift_preferences.present? %>
+                        <%= pairing.receiver.gift_preferences %>
+                      <% else %>
+                        <span class="text-gray-400">No preferences</span>
+                      <% end %>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <% if pairing.message_sent %>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Sent</span>
+                      <% else %>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">Pending</span>
+                      <% end %>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <% if pairing.giver.whatsapp_number.present? %>
+                        <%= button_to "Send", send_whatsapp_message_pairing_path(pairing), method: :post, class: "rounded-md px-3 py-1 bg-green-600 hover:bg-green-500 text-white text-sm font-medium cursor-pointer" %>
+                      <% else %>
+                        <span class="text-gray-400 text-xs">No phone</span>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <p class="text-gray-500 italic">No pairings generated yet. Add participants and generate pairings.</p>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="bg-white shadow-sm rounded-lg p-12 text-center border-2 border-dashed border-gray-300">
+      <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+      </svg>
+      <h3 class="text-lg font-medium text-gray-900 mb-2">No exchanges yet</h3>
+      <p class="text-gray-500 mb-6">Get started by creating your first Secret Santa exchange.</p>
+      <%= link_to "Create Your First Exchange", new_exchange_path, class: "rounded-md px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium inline-block" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,22 @@
+<div id="<%= dom_id exchange %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Name:</strong>
+    <%= exchange.name %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Budget min:</strong>
+    <%= exchange.budget_min %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Budget max:</strong>
+    <%= exchange.budget_max %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Year:</strong>
+    <%= exchange.year %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Active:</strong>
+    <%= exchange.active? ? "Yes" : "No" %>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+default: &default
+  # WhatsApp integration method
+  # Options: 'web' (uses WhatsApp Web links, no API needed) or 'business_api' (requires WhatsApp Business API)
+  method: web
+
+  # Default sender name for messages
+  default_sender_name: Secret Santa Organizer
+
+development:
+  <<: *default
+  # For development, using 'web' method is recommended (no API credentials needed)
+  method: web
+
+test:
+  <<: *default
+  method: web
+
+production:
+  <<: *default
+  # In production, you can use either 'web' or 'business_api'
+  # For 'web' method (default, no credentials needed):
+  method: web
+
+  # For 'business_api' method, uncomment and configure:
+  # method: business_api
+  # api_key: <%= ENV['WHATSAPP_API_KEY'] %>
+  # api_url: <%= ENV['WHATSAPP_API_URL'] %>
+  # phone_number_id: <%= ENV['WHATSAPP_PHONE_NUMBER_ID'] %>
