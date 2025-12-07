@@ -1,5 +1,5 @@
 class PairingsController < ApplicationController
-  before_action :set_pairing, only: [:send_whatsapp_message, :mark_as_sent]
+  before_action :set_pairing, only: [ :send_whatsapp_message, :mark_as_sent ]
 
   def send_whatsapp_message
     unless @pairing.giver.whatsapp_number.present?
@@ -95,7 +95,7 @@ class PairingsController < ApplicationController
 
   def generate_whatsapp_web_url(phone_number, message)
     # Remove any non-digit characters from phone number
-    clean_number = phone_number.gsub(/\D/, '')
+    clean_number = phone_number.gsub(/\D/, "")
     encoded_message = ERB::Util.url_encode(message)
     "https://wa.me/#{clean_number}?text=#{encoded_message}"
   end
@@ -103,18 +103,18 @@ class PairingsController < ApplicationController
   def send_via_business_api(phone_number, message, config)
     # WhatsApp Business API implementation
     # This is a placeholder - you'll need to implement the actual API call
-    require 'net/http'
-    require 'json'
+    require "net/http"
+    require "json"
 
     uri = URI("#{config.api_url}/#{config.phone_number_id}/messages")
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = true
 
     request = Net::HTTP::Post.new(uri.path)
-    request['Authorization'] = "Bearer #{config.api_key}"
-    request['Content-Type'] = 'application/json'
+    request["Authorization"] = "Bearer #{config.api_key}"
+    request["Content-Type"] = "application/json"
 
-    clean_number = phone_number.gsub(/\D/, '')
+    clean_number = phone_number.gsub(/\D/, "")
     request.body = {
       messaging_product: "whatsapp",
       to: clean_number,

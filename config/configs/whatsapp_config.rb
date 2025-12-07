@@ -2,7 +2,7 @@ class WhatsappConfig < Anyway::Config
   config_name :whatsapp
 
   # WhatsApp API method: 'web' (default, no API key needed) or 'business_api'
-  attr_config :method, default: 'web'
+  attr_config :method, default: "web"
 
   # WhatsApp Business API credentials (only needed if method is 'business_api')
   attr_config :api_key
@@ -10,14 +10,14 @@ class WhatsappConfig < Anyway::Config
   attr_config :phone_number_id
 
   # Message template settings
-  attr_config :default_sender_name, default: 'Secret Santa Organizer'
+  attr_config :default_sender_name, default: "Secret Santa Organizer"
 
   def using_web?
-    method == 'web'
+    method == "web"
   end
 
   def using_business_api?
-    method == 'business_api'
+    method == "business_api"
   end
 
   def configured_for_business_api?

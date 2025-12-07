@@ -26,8 +26,8 @@ class ParticipantsController < ApplicationController
 
     respond_to do |format|
       if @participant.save
-        format.html { redirect_to [@exchange, @participant], notice: "Participant was successfully created." }
-        format.json { render :show, status: :created, location: [@exchange, @participant] }
+        format.html { redirect_to [ @exchange, @participant ], notice: "Participant was successfully created." }
+        format.json { render :show, status: :created, location: [ @exchange, @participant ] }
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @participant.errors, status: :unprocessable_entity }
@@ -39,8 +39,8 @@ class ParticipantsController < ApplicationController
   def update
     respond_to do |format|
       if @participant.update(participant_params)
-        format.html { redirect_to [@exchange, @participant], notice: "Participant was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: [@exchange, @participant] }
+        format.html { redirect_to [ @exchange, @participant ], notice: "Participant was successfully updated.", status: :see_other }
+        format.json { render :show, status: :ok, location: [ @exchange, @participant ] }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @participant.errors, status: :unprocessable_entity }
